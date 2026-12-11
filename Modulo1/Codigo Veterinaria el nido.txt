@@ -1,0 +1,158 @@
+
+Algoritmo GestionReservaTurno
+
+    // 1. Declaración e Inicialización de Variables
+
+    Definir nombreCliente, correoCliente, telefonoCliente Como Texto
+    Definir contrasenaCliente Como Texto
+    Definir servicioSeleccionado, fechaTurno, horaTurno Como Texto
+    Definir codigoCupon Como Texto
+
+    Definir precioBase, descuento, precioFinal Como Real
+    Definir duracion Como Real
+    Definir cupoDisponible Como Entero
+
+    Definir esVIP, estaConfirmado Como Logico
+
+    cupoDisponible <- 1
+    esVIP <- Falso
+    estaConfirmado <- Falso
+
+    // 2. Captura de Datos del Cliente
+
+    Escribir "======================================"
+    Escribir "       VETERINARIA EL NIDO"
+    Escribir "       Reserva de Turnos 24/7"
+    Escribir "======================================"
+
+    Escribir "Ingrese su nombre y apellido:"
+    Leer nombreCliente
+
+    Escribir "Ingrese su correo electronico:"
+    Leer correoCliente
+
+    Escribir "Ingrese su numero de telefono:"
+    Leer telefonoCliente
+
+    Escribir "Ingrese una contraseña:"
+    Leer contrasenaCliente
+
+    // 3. Seleccion del Servicio
+
+    Escribir "Seleccione el servicio que desea:"
+    Escribir "1 - Consulta | 30 minutos | $5000"
+    Escribir "2 - Turno largo | 1 hora | $10000"
+    Escribir "3 - Turno muy largo | 2 horas | $20000"
+
+    Leer servicioSeleccionado
+
+    Si servicioSeleccionado == "1" Entonces
+
+        servicioSeleccionado <- "Consulta"
+        precioBase <- 5000
+        duracion <- 30
+
+    Sino
+
+        Si servicioSeleccionado == "2" Entonces
+
+            servicioSeleccionado <- "Turno largo"
+            precioBase <- 10000
+            duracion <- 60
+
+        Sino
+
+            Si servicioSeleccionado == "3" Entonces
+
+                servicioSeleccionado <- "Turno muy largo"
+                precioBase <- 20000
+                duracion <- 120
+
+            Sino
+
+                Escribir "Servicio no valido."
+                FinAlgoritmo
+
+            FinSi
+
+        FinSi
+
+    FinSi
+
+    // 4. Seleccion de Fecha y Hora
+
+    Escribir "Ingrese la fecha deseada (DD/MM/AAAA):"
+    Leer fechaTurno
+
+    Escribir "Ingrese la hora deseada (HH:MM):"
+    Leer horaTurno
+
+    Escribir "Ingrese codigo de cupon (o presione Enter para omitir):"
+    Leer codigoCupon
+
+    // 5. Validacion de Disponibilidad
+
+    Si cupoDisponible > 0 Entonces
+
+        Escribir "Verificando disponibilidad..."
+        Escribir "¡Hay disponibilidad para reservar!"
+
+        // 6. Evaluacion de Descuentos
+
+        Si (codigoCupon == "SUPERCUPON") O (esVIP == Verdadero) Entonces
+
+            descuento <- precioBase * 0.20
+
+            Escribir "¡Se aplico un 20% de descuento!"
+
+        Sino
+
+            descuento <- 0
+
+        FinSi
+
+        precioFinal <- precioBase - descuento
+
+        estaConfirmado <- Verdadero
+
+        // 7. Confirmacion y Registro del Turno
+
+        Escribir "======================================"
+        Escribir "       ¡TURNO CONFIRMADO!"
+        Escribir "======================================"
+
+        Escribir "Cliente: ", nombreCliente
+        Escribir "Correo: ", correoCliente
+        Escribir "Telefono: ", telefonoCliente
+        Escribir "Servicio: ", servicioSeleccionado
+        Escribir "Duracion: ", duracion, " minutos"
+        Escribir "Fecha: ", fechaTurno
+        Escribir "Hora: ", horaTurno
+        Escribir "Precio base: $", precioBase
+        Escribir "Descuento: $", descuento
+        Escribir "Precio final: $", precioFinal
+
+        Escribir "Estado del turno: Confirmado"
+
+        Escribir "======================================"
+
+    Sino
+
+        // 8. Rechazo por Falta de Disponibilidad
+
+        Escribir "======================================"
+        Escribir "       TURNO NO DISPONIBLE"
+        Escribir "======================================"
+
+        Escribir "No hay disponibilidad para la fecha:"
+        Escribir fechaTurno
+
+        Escribir "Horario solicitado: ", horaTurno
+
+        Escribir "Por favor, seleccione otro horario."
+
+        Escribir "======================================"
+
+    FinSi
+
+FinAlgoritmo
